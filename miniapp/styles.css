@@ -1,0 +1,63 @@
+:root{
+  --paper:#f4f0e8;
+  --ink:#1b1a17;
+  --muted:#6f6a5f;
+  --line:#ddd6c7;
+  --accent:#8a5a2b;
+  --card:#fffdf8;
+  --radius:14px;
+  --maxw:720px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+}
+.topbar{
+  padding:18px 20px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  position:sticky;top:0;background:var(--paper);z-index:5;
+}
+.brand{font-weight:800;letter-spacing:.14em;font-size:20px}
+.tagline{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+main{max-width:var(--maxw);margin:0 auto;padding:20px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+}
+.chip--active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.feed{display:grid;gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:transform .08s ease, box-shadow .15s ease;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.card__cat{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
+.card__title{margin:6px 0 8px;font-size:19px;line-height:1.25}
+.card__lead{margin:0 0 12px;color:var(--muted);font-size:14px}
+.card__meta{font-size:12px;color:var(--muted)}
+
+.back{border:none;background:none;color:var(--muted);font-size:14px;cursor:pointer;padding:0;margin-bottom:16px}
+.article__cat{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:700}
+.article__title{font-size:28px;line-height:1.2;margin:8px 0 10px}
+.article__meta{font-size:13px;color:var(--muted);margin-bottom:18px}
+.article__lead{font-size:17px;font-weight:500;margin:0 0 16px}
+.article__body p{margin:0 0 14px}
+.empty,.error{color:var(--muted);text-align:center;padding:40px 0}
+
+/* Адаптив: брейкпоинты под разные экраны */
+@media (min-width:640px){
+  .feed{grid-template-columns:1fr 1fr}
+  .article__title{font-size:34px}
+}
+@media (min-width:980px){
+  :root{--maxw:900px}
+  .feed{grid-template-columns:1fr 1fr 1fr}
+}

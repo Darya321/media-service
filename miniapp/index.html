@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACKLINK — мини-апп</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PACKLINK</div>
+    <div class="tagline">Об упаковке. По существу.</div>
+  </header>
+
+  <main>
+    <!-- Экран 1: лента публикаций -->
+    <section id="screen-list">
+      <div id="filters" class="filters"></div>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <!-- Экран 2: одна статья -->
+    <section id="screen-article" hidden>
+      <button id="back" class="back">← Назад к публикациям</button>
+      <article id="article" class="article"></article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
